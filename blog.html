@@ -95,6 +95,55 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 </style>
 <link rel="stylesheet" href="css/brand.css">
+<style>
+/* Blog page: centred banner, featured article, topic filter, article cards */
+.bl-hero{padding:0}
+.bl-hero__panel{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 max(10px,calc((100% - 1460px) / 2));padding:clamp(150px,15vw,190px) 24px clamp(70px,8vw,110px);border-radius:0 0 32px 32px;background:radial-gradient(60% 80% at 15% 20%,rgba(138,220,206,.35),transparent 70%),radial-gradient(50% 70% at 90% 80%,rgba(180,185,235,.3),transparent 70%),var(--sand)}
+.bl-hero h1.ah:not(#_):not(#__){margin:22px 0 0;font-size:clamp(40px,6vw,88px);line-height:1.02;letter-spacing:-.045em}
+.bl-hero p{max-width:520px;margin:22px 0 0;font-size:clamp(15px,1.2vw,17px);line-height:1.7;color:var(--muted)}
+.bl-sec{padding:clamp(64px,7vw,100px) 0 0}
+.bl-sec--list{padding-bottom:clamp(80px,9vw,120px)}
+.bl-feat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;border:1px solid rgba(17,17,69,.1);border-radius:28px;background:#fff}
+.bl-feat__media{position:relative;display:block;min-height:clamp(320px,34vw,460px);overflow:hidden;background:var(--sand)}
+.bl-feat__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.bl-feat:hover .bl-feat__media img{transform:scale(1.04)}
+.bl-feat__body{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,56px)}
+.bl-cat{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep)}
+.bl-feat h2{margin:14px 0 0;font-family:var(--heading);font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1.15;letter-spacing:-.03em;color:var(--navy)}
+.bl-feat h2 a{color:inherit;text-decoration:none}
+.bl-feat__body>p{margin:16px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}
+.bl-feat__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(17,17,69,.1)}
+.bl-tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.94);font-size:12px;font-weight:500;color:var(--navy)}
+.bl-tag--dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal-deep)}
+.bl-meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.bl-meta b{font-weight:600;color:var(--navy);white-space:nowrap}
+.bl-card .bl-meta span:last-child{white-space:nowrap}
+.bl-feat .bl-meta>span{display:flex;flex-direction:column;gap:3px}
+.bl-feat .bl-meta small{font-size:13px}
+.bl-av{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sand);overflow:hidden}
+.bl-av img{width:100%;height:100%;transform:scale(1.15)}
+.bl-tabs.tabs:not(#_){justify-content:flex-start;gap:8px;margin:0 0 28px;padding-bottom:24px;border-bottom:1px solid rgba(17,17,69,.1)}
+.bl-tab{height:40px;padding:0 18px;border:1px solid rgba(17,17,69,.16);border-radius:999px;background:#fff;font:500 14px/1 var(--body);color:var(--ink);cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+.bl-tab:hover{border-color:var(--navy)}
+.bl-tab.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px)}
+.bl-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(17,17,69,.1);border-radius:22px;background:#fff;color:inherit;text-decoration:none;transition:border-color .4s,box-shadow .4s}
+.bl-card:hover{border-color:transparent;box-shadow:0 30px 60px -40px rgba(17,17,69,.45)}
+.bl-card.is-hidden{display:none}
+.bl-card__media{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--sand)}
+.bl-card__media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.bl-card:hover .bl-card__media img{transform:scale(1.06)}
+.bl-card__body{display:flex;flex-direction:column;flex:1;padding:22px 22px 20px}
+.bl-card h3{margin:0;font-family:var(--heading);font-weight:600;font-size:clamp(18px,1.4vw,20px);line-height:1.3;letter-spacing:-.02em;color:var(--navy);transition:color .3s}
+.bl-card:hover h3{color:var(--teal-deep)}
+.bl-card p{margin:10px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+.bl-card .bl-meta{margin-top:auto;padding-top:20px;border-top:1px solid rgba(17,17,69,.08)}
+.bl-card__body>p{margin-bottom:22px}
+.bl-card .bl-meta span:last-child{margin-left:auto;font-size:12px}
+.bl-card .bl-av{width:32px;height:32px}
+@media (max-width:991px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bl-feat{grid-template-columns:1fr}.bl-feat__media{min-height:0;aspect-ratio:16/10}}
+@media (max-width:620px){.bl-grid{grid-template-columns:1fr}.bl-hero__panel{margin:0;padding-top:130px;border-radius:0 0 24px 24px}.bl-tab{height:38px;padding:0 15px}.bl-feat__foot .abtn{width:100%;justify-content:space-between}}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -116,37 +165,61 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="mobile-menu"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="check-eligibility.html">Check eligibility</a><a href="practitioners.html">Practitioners</a></div>
 
 <main>
-<section class="a-hero a-hero--compact">
-  <div class="intro__orb intro__orb--a" data-speed="-0.2"></div>
-  <div class="intro__orb intro__orb--b" data-speed="0.25"></div>
-  <div class="container">
-    <div class="a-hero__top">
-      <div><span class="sub-pill" data-up>Blog</span><h1 class="ah ah--sec" data-words style="margin-top:20px">Insights &amp; health <em>updates.</em></h1></div>
-      <p class="a-hero__sub" data-up>Practical guides and updates from our team, from preparing for your first consultation to travelling with your medication.</p>
-    </div>
+<!-- ================= 1. BANNER ================= -->
+<section class="bl-hero">
+  <div class="bl-hero__panel">
+    <span class="sub-pill" data-up>From our blog</span>
+    <h1 class="ah" data-words>Insights &amp; health <em>updates.</em></h1>
+    <p data-up>Practical guides and updates from our team, from preparing for your first consultation to getting the most from your follow-ups.</p>
   </div>
 </section>
 
-<section class="section" style="padding-top:clamp(20px,3vw,40px)">
+<!-- ================= 2. FEATURED ARTICLE ================= -->
+<section class="bl-sec">
   <div class="container">
-    <div class="blog__grid" data-stagger>
-      <a class="post" href="blog-first-telehealth-consultation.html">
-        <div class="post__media"><img src="images/home/why-telehealth.webp" alt="" loading="lazy"><span class="post__tag">Telehealth</span></div>
-        <span class="post__date"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>October 20, 2026</span>
-        <h3>What to expect at your first telehealth consultation</h3>
-        <span class="post__more">Read article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    <article class="bl-feat" data-up>
+      <a class="bl-feat__media" href="blog-first-telehealth-consultation.html" tabindex="-1" aria-hidden="true"><img src="images/home/why-telehealth.webp" alt="" fetchpriority="high"><span class="bl-tag bl-tag--dot">Featured article</span></a>
+      <div class="bl-feat__body">
+        <span class="bl-cat">Telehealth</span>
+        <h2><a href="blog-first-telehealth-consultation.html">What to expect at your first telehealth consultation</a></h2>
+        <p>Seeing a practitioner from home is simple once you know how it works. Here’s how to get ready, what happens during the call, and what comes next.</p>
+        <div class="bl-feat__foot">
+          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt=""></span><span><b>Aleafiate team</b><small><time datetime="2026-10-20">20 October 2026</time> · 5 min read</small></span></div>
+          <a class="abtn" href="blog-first-telehealth-consultation.html"><span class="abtn__t"><span class="abtn__l">Read article</span><span class="abtn__l abtn__l--2" aria-hidden="true">Read article</span></span><span class="abtn__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="abtn__bg" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 3. ALL ARTICLES ================= -->
+<section class="bl-sec bl-sec--list">
+  <div class="container">
+    <div class="tabs bl-tabs" data-target="#bl-grid" role="group" aria-label="Filter articles by topic" data-up><button type="button" class="bl-tab is-active" data-filter="all">All</button><button type="button" class="bl-tab" data-filter="telehealth">Telehealth</button><button type="button" class="bl-tab" data-filter="getting-started">Getting started</button><button type="button" class="bl-tab" data-filter="ongoing-care">Ongoing care</button></div>
+    <div class="bl-grid" id="bl-grid">
+      <a class="bl-card" href="blog-first-telehealth-consultation.html" data-cat="telehealth">
+        <div class="bl-card__media"><img src="images/home/why-telehealth.webp" alt="" loading="lazy"><span class="bl-tag">Telehealth</span></div>
+        <div class="bl-card__body">
+          <h3>What to expect at your first telehealth consultation</h3>
+          <p>Seeing a practitioner from home is simple once you know how it works. Here’s how to get ready, what happens during the call, and what comes next.</p>
+          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt=""></span><b>Aleafiate team</b><span><time datetime="2026-10-20">20 October 2026</time> · 5 min read</span></div>
+        </div>
       </a>
-      <a class="post" href="blog-initial-consultation-checklist.html">
-        <div class="post__media"><img src="images/home/step-2-intake-form.webp" alt="" loading="lazy"><span class="post__tag">Getting started</span></div>
-        <span class="post__date"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>October 13, 2026</span>
-        <h3>Preparing for your initial consultation: a simple checklist</h3>
-        <span class="post__more">Read article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      <a class="bl-card" href="blog-initial-consultation-checklist.html" data-cat="getting-started">
+        <div class="bl-card__media"><img src="images/home/step-2-intake-form.webp" alt="" loading="lazy"><span class="bl-tag">Getting started</span></div>
+        <div class="bl-card__body">
+          <h3>Preparing for your initial consultation: a simple checklist</h3>
+          <p>A little preparation helps you and your practitioner make the most of your first appointment. Use this checklist in the days before you meet.</p>
+          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt=""></span><b>Aleafiate team</b><span><time datetime="2026-10-13">13 October 2026</time> · 4 min read</span></div>
+        </div>
       </a>
-      <a class="post" href="blog-why-follow-ups-matter.html">
-        <div class="post__media"><img src="images/about/approach-4-follow-up.webp" alt="" loading="lazy"><span class="post__tag">Ongoing care</span></div>
-        <span class="post__date"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>October 6, 2026</span>
-        <h3>Why regular follow-up consultations matter</h3>
-        <span class="post__more">Read article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      <a class="bl-card" href="blog-why-follow-ups-matter.html" data-cat="ongoing-care">
+        <div class="bl-card__media"><img src="images/about/approach-4-follow-up.webp" alt="" loading="lazy"><span class="bl-tag">Ongoing care</span></div>
+        <div class="bl-card__body">
+          <h3>Why regular follow-up consultations matter</h3>
+          <p>Your first consultation is only the beginning. Regular follow-ups are how your practitioner keeps your care safe, effective and right for you as things change.</p>
+          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt=""></span><b>Aleafiate team</b><span><time datetime="2026-10-06">6 October 2026</time> · 4 min read</span></div>
+        </div>
       </a>
     </div>
   </div>
