@@ -96,6 +96,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </style>
 <link rel="stylesheet" href="css/brand.css">
 <style>
+/* post content written in WordPress: pictures, smaller headings, tables and videos */
+.article figure{margin:36px 0}
+.article img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:calc(var(--radius) + 2px)}
+.article figcaption{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
+.article h3{font-size:clamp(20px,1.7vw,24px);margin:36px 0 12px}
+.article h4{font-size:18px;margin:28px 0 10px}
+.article :is(p,ul,ol,figure,.callout)+:is(p,ul,ol){margin-top:16px}
+.article table{display:block;overflow-x:auto;width:100%;margin:28px 0;border-collapse:collapse;font-size:15px}
+.article th,.article td{padding:10px 14px;border:1px solid rgba(17,17,69,.12);text-align:left}
+.article iframe,.article video{display:block;width:100%;aspect-ratio:16/9;height:auto;margin:28px 0;border:0;border-radius:calc(var(--radius) + 2px)}
 /* footer on tablets: contact details full width, link columns below (stops the email running into the links) */
 @media (min-width:701px) and (max-width:1100px){.footer--v2 .fv2__top{grid-template-columns:minmax(0,1fr)}.footer--v2 .fv2__cols{max-width:720px}}
 .footer--v2 .fv2__contact a{overflow-wrap:anywhere}
@@ -125,17 +135,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container">
     <div class="article-hero__inner">
       <a href="blog.html" class="article-back" data-up><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8H3M7 4L3 8l4 4"/></svg>All articles</a>
+      <!-- cms:hero -->
       <div class="article-meta" data-up><span class="post__tag">Ongoing care</span><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>October 6, 2026</span><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l2.5 1.5"/></svg>4 min read</span></div>
       <h1 class="ah" data-words>Why regular follow-up consultations matter</h1>
       <p class="lede" data-up>Your first consultation is only the beginning. Regular follow-ups are how your practitioner keeps your care safe, effective and right for you as things change.</p>
+      <!-- /cms:hero -->
     </div>
   </div>
 </section>
 
 <section>
   <div class="container">
+    <!-- cms:cover -->
     <div class="article-cover" data-up><img src="images/about/approach-4-follow-up.webp" alt="Man on a video follow-up call at home"></div>
+    <!-- /cms:cover -->
     <article class="article">
+<!-- cms:body -->
 <h2 class="ah">Care that adapts to you</h2>
 <p>Health rarely stays the same. Your symptoms, routine, other medicines and goals can all change over time. Follow-up consultations give your practitioner the chance to see how you’re going and adjust your plan so it keeps working for you.</p>
 <h2 class="ah">What happens at a follow-up?</h2>
@@ -156,6 +171,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li>Bring your questions. Follow-ups are a two-way conversation.</li>
 <li>Book your next appointment before you finish, so there’s no gap in your care.</li>
 </ol>
+<!-- /cms:body -->
       <p class="note">This article is general information only and isn’t medical advice. For advice about your own health, please speak with a registered healthcare professional.</p>
     </article>
   </div>
@@ -165,6 +181,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container">
     <h2 class="ah ah--sec" data-words>Keep reading</h2>
     <div class="blog__grid" data-stagger>
+      <!-- cms:related -->
       <a class="post" href="blog-first-telehealth-consultation.html">
         <div class="post__media"><img src="images/home/why-telehealth.webp" alt="" loading="lazy"><span class="post__tag">Telehealth</span></div>
         <span class="post__date"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>October 20, 2026</span>
@@ -177,6 +194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3>Preparing for your initial consultation: a simple checklist</h3>
         <span class="post__more">Read article <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
       </a>
+      <!-- /cms:related -->
     </div>
     <div class="blog__cta"><a href="blog.html" class="abtn abtn--outline"><span class="abtn__t"><span class="abtn__l">View all blogs</span><span class="abtn__l abtn__l--2" aria-hidden="true">View all blogs</span></span><span class="abtn__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="abtn__bg" aria-hidden="true"></span></a></div>
   </div>
