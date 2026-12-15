@@ -220,3 +220,10 @@
 .pcta__phone{display:block;margin-top:14px;text-align:right;font-size:14px;color:rgba(255,255,255,.75)}
 .pcta__phone a{color:#fff;font-weight:600}
 @media (max-width:900px){.pcta{grid-template-columns:1fr}.pcta__btns{justify-content:flex-start}.pcta__phone{text-align:left}}
+
+/* phones: keep the closing banner and its tag pills inside the card */
+@media (max-width:900px){.pcta{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pcta .pcta__tags{display:flex;flex-wrap:wrap;gap:10px 8px}}
+
+/* phones and tablets: darken the clinic photo higher up so the heading and address stay readable */
+@media (max-width:1100px){.pvisit__card.pvisit__card::after{background:linear-gradient(180deg,rgba(17,17,69,.35) 0%,rgba(17,17,69,.72) 35%,rgba(17,17,69,.92))}}

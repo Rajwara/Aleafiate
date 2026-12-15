@@ -144,6 +144,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (max-width:991px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bl-feat{grid-template-columns:1fr}.bl-feat__media{min-height:0;aspect-ratio:16/10}}
 @media (max-width:620px){.bl-grid{grid-template-columns:1fr}.bl-hero__panel{margin:84px 12px 0;padding-top:48px;padding-bottom:52px;border-radius:24px}.bl-tab{height:38px;padding:0 15px}.bl-feat__foot .abtn{width:100%;justify-content:space-between}}
 </style>
+<style>
+/* footer on tablets: contact details full width, link columns below (stops the email running into the links) */
+@media (min-width:701px) and (max-width:1100px){.footer--v2 .fv2__top{grid-template-columns:minmax(0,1fr)}.footer--v2 .fv2__cols{max-width:720px}}
+.footer--v2 .fv2__contact a{overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
