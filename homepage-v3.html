@@ -1353,17 +1353,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     }
 
-    /* ---------- Get started: each card's image swings up into place, text fades in then out (desktop) ---------- */
+    /* ---------- Get started: each step's image swings up to the middle of the screen, then the step
+       holds still (picture and text together) before the next one comes in (desktop) ---------- */
     mm.add('(min-width: 992px)', () => {
-      $$('.gs-item__content').forEach(card => {
-        const img = $('.gs-item__image', card), texts = card.querySelectorAll('.gs-item__side, .gs-item__title');
-        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: .9 } })
-          .fromTo(img, { y: '100vh', rotation: 90, scale: 1.1 }, { y: 0, rotation: 0, scale: 1, duration: 50 }, 0)
-          .to(img, { scale: .9, duration: 50 }, 50)
-          .fromTo(texts, { opacity: 0 }, { opacity: 1, duration: 4 }, 38)
-          .to(texts, { opacity: 0, duration: 4 }, 62)
-          .set({}, {}, 100);
+      const holds = [];
+      $$('.gs-item').forEach(item => {
+        const card = $('.gs-item__content', item), img = $('.gs-item__image', card), texts = card.querySelectorAll('.gs-item__side, .gs-item__title');
+        // 1. coming in: the picture swings up into place, the text fades in as it arrives
+        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: item, start: 'top bottom', end: 'center center', scrub: .9 } })
+          .fromTo(img, { y: '100vh', rotation: 90, scale: 1.1 }, { y: 0, rotation: 0, scale: 1, duration: 100 }, 0)
+          .fromTo(texts, { opacity: 0 }, { opacity: 1, duration: 22 }, 78);
+        // 2. hold: the step stays in the middle of the screen for most of a screen's worth of scrolling
+        const hold = ScrollTrigger.create({ trigger: item, start: 'center center', end: () => '+=' + Math.round(innerHeight * .55), pin: true, pinSpacing: true }); // the list is flex, so spacing must be asked for
+        holds.push(hold);
+        // 3. going out: the picture eases back and the text fades as the step scrolls away
+        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: item, start: () => hold.end, end: () => hold.end + (item.offsetHeight + innerHeight) / 2, scrub: .9 } })
+          .fromTo(img, { scale: 1 }, { scale: .9, duration: 100, immediateRender: false }, 0)
+          .fromTo(texts, { opacity: 1 }, { opacity: 0, duration: 30, immediateRender: false }, 20);
       });
+      // A normal scroll gesture moves one whole step: when scrolling stops between steps, glide on (in the
+      // direction of travel) to the next step's resting point. Inside a hold, and outside this section, scrolling is free.
+      let timer, dir = 1, gliding = false, last = scrollY;
+      const settle = () => {
+        if (gliding) return;
+        const y = scrollY, vh = innerHeight;
+        if (holds.some(h => y >= h.start - 2 && y <= h.end + 2)) return;
+        const target = dir > 0
+          ? holds.find(h => h.start > y && h.start - y < vh * .85)
+          : [...holds].reverse().find(h => h.end < y && y - h.end < vh * .85);
+        if (!target) return;
+        gliding = true;
+        lenis.scrollTo(dir > 0 ? target.start + 1 : target.end - 1, { duration: 1.1, onComplete: () => { gliding = false; } });
+        setTimeout(() => { gliding = false; }, 1600);
+      };
+      const onScroll = () => {
+        const y = scrollY;
+        if (y !== last) dir = y > last ? 1 : -1;
+        last = y; clearTimeout(timer); timer = setTimeout(settle, 160);
+      };
+      lenis.on('scroll', onScroll);
+      return () => { lenis.off('scroll', onScroll); clearTimeout(timer); };
     });
     mm.add('(max-width: 991px)', () => {
       $$('.gs-item__content').forEach(card => gsap.from(card.children, { y: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: card, start: 'top 85%' } }));
