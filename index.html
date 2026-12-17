@@ -1153,7 +1153,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   const canHover = matchMedia('(hover: hover)').matches;
   $$('.fc').forEach(card => {
     const back = $('.fc__back', card), cta = $('.fc__cta', card);
-    const flip = on => { card.classList.toggle('is-flipped', on); card.setAttribute('aria-pressed', on); back.setAttribute('aria-hidden', !on); cta.tabIndex = on ? 0 : -1; };
+    const flip = on => { card.classList.toggle('is-flipped', on); card.setAttribute('aria-pressed', on); back.setAttribute('aria-hidden', !on); if (cta) cta.tabIndex = on ? 0 : -1; };
     card.addEventListener('click', e => { if (e.target.closest('.fc__cta') || canHover) return; flip(!card.classList.contains('is-flipped')); });
     card.addEventListener('keydown', e => { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(!card.classList.contains('is-flipped')); } });
     if (canHover) { card.addEventListener('mouseenter', () => flip(true)); card.addEventListener('mouseleave', () => flip(false)); }
@@ -1304,9 +1304,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           .fromTo(img, { scale: 1 }, { scale: .9, duration: 100, immediateRender: false }, 0)
           .fromTo(texts, { opacity: 1 }, { opacity: 0, duration: 30, immediateRender: false }, 20);
       });
-      // A normal scroll gesture moves one whole step: when scrolling stops between steps, glide on (in the
-      // direction of travel) to the next step's resting point. Inside a hold, and outside this section, scrolling is free.
-      let timer, dir = 1, gliding = false, last = scrollY;
+      // One scroll gesture = one step. Inside this section the mouse wheel / trackpad moves exactly one
+      // step at a time (each step lands in the middle of the screen); leftover trackpad momentum is ignored.
+      // After step 3 (or above step 1) scrolling carries on normally.
+      const rest = h => Math.round((h.start + h.end) / 2);
+      let gliding = false, quietUntil = 0;
+      const go = y => {
+        gliding = true;
+        lenis.scrollTo(y, { duration: 1.1, lock: true, force: true, onComplete: () => { gliding = false; quietUntil = performance.now() + 260; } });
+      };
+      const onWheel = e => {
+        if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // pinch-zoom / sideways scroll
+        const y = scrollY, vh = innerHeight, rests = holds.map(rest), first = rests[0], last = rests[rests.length - 1];
+        const down = e.deltaY > 0, now = performance.now();
+        // still in the gesture that just moved a step (trackpad momentum): swallow it, even at step 3 / step 1
+        if ((gliding || now < quietUntil) && y >= holds[0].start - vh && y <= holds[holds.length - 1].end + vh) {
+          e.preventDefault(); e.stopImmediatePropagation(); if (!gliding) quietUntil = now + 260; return;
+        }
+        const inZone = down ? (y >= holds[0].start - vh * .85 && y < last - 2) : (y > first + 2 && y <= holds[holds.length - 1].end + vh * .85);
+        if (!inZone) return;
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (Math.abs(e.deltaY) < 3) return;
+        const target = down ? rests.find(r => r > y + 2) : [...rests].reverse().find(r => r < y - 2);
+        if (target !== undefined) go(target);
+      };
+      addEventListener('wheel', onWheel, { capture: true, passive: false });
+      // keyboard, scrollbar or touch: if scrolling stops between steps, glide on to the next step in the direction of travel
+      let timer, dir = 1, last = scrollY;
       const settle = () => {
         if (gliding) return;
         const y = scrollY, vh = innerHeight;
@@ -1314,10 +1338,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const target = dir > 0
           ? holds.find(h => h.start > y && h.start - y < vh * .85)
           : [...holds].reverse().find(h => h.end < y && y - h.end < vh * .85);
-        if (!target) return;
-        gliding = true;
-        lenis.scrollTo(dir > 0 ? target.start + 1 : target.end - 1, { duration: 1.1, onComplete: () => { gliding = false; } });
-        setTimeout(() => { gliding = false; }, 1600);
+        if (target) go(rest(target));
       };
       const onScroll = () => {
         const y = scrollY;
@@ -1325,7 +1346,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         last = y; clearTimeout(timer); timer = setTimeout(settle, 160);
       };
       lenis.on('scroll', onScroll);
-      return () => { lenis.off('scroll', onScroll); clearTimeout(timer); };
+      return () => { removeEventListener('wheel', onWheel, { capture: true }); lenis.off('scroll', onScroll); clearTimeout(timer); };
     });
     mm.add('(max-width: 991px)', () => {
       $$('.gs-item__content').forEach(card => gsap.from(card.children, { y: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: card, start: 'top 85%' } }));
