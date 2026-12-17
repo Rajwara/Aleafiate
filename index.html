@@ -1290,6 +1290,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
        holds still (picture and text together) before the next one comes in (desktop) ---------- */
     mm.add('(min-width: 992px)', () => {
       const holds = [];
+      // The intro gets the screen to itself: step 1 starts just below the fold when the section reaches the top
+      const gsSec = $('#get-started'), gsIntro = $('.gs__intro', gsSec), gsList = $('.gs__list', gsSec);
+      const spaceIntro = () => {
+        gsIntro.style.marginBottom = '';
+        const gap = gsList.getBoundingClientRect().top - gsSec.getBoundingClientRect().top;
+        if (gap < innerHeight) gsIntro.style.marginBottom = (parseFloat(getComputedStyle(gsIntro).marginBottom) + innerHeight - gap) + 'px';
+      };
+      spaceIntro();
+      ScrollTrigger.addEventListener('refreshInit', spaceIntro);
       $$('.gs-item').forEach(item => {
         const card = $('.gs-item__content', item), img = $('.gs-item__image', card), texts = card.querySelectorAll('.gs-item__side, .gs-item__title');
         // 1. coming in: the picture swings up into place, the text fades in as it arrives
@@ -1306,11 +1315,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
       // One scroll gesture = one step. Inside this section the mouse wheel / trackpad moves exactly one
       // step at a time (each step lands in the middle of the screen); leftover trackpad momentum is ignored.
-      // After step 3 (or above step 1) scrolling carries on normally.
+      // Stops: intro, step 1, step 2, step 3, in both directions. Above the intro / after step 3 scrolling carries on normally.
       const rest = h => Math.round((h.start + h.end) / 2);
+      // The intro ("Get started with Aleafiate") is the first stop: the heading sits in the middle of the
+      // screen before step 1 comes in, and scrolling back up from step 1 returns to it.
+      const introRest = () => {
+        const top = gsSec.getBoundingClientRect().top + scrollY, r = gsIntro.getBoundingClientRect();
+        const mid = r.top + scrollY + r.height / 2 - innerHeight / 2;
+        return Math.round(Math.min(Math.max(top, mid), holds[0].start - 80)); // never show the section above
+      };
+      const stops = () => [{ start: introRest(), end: introRest() }, ...holds];
       // A "gesture" ends when the wheel pauses (>250ms) or speeds up again (a new swipe); trackpad momentum only
       // ever slows down. Leftover input from the gesture that moved a step is ignored, but never for more than
-      // 0.6s after the move, so scrolling without pausing keeps stepping through instead of freezing.
+      // 0.6s after the move (unless it is momentum still dying away), so steady scrolling keeps stepping through.
       let gliding = false, glideEnd = 0, lastT = 0, lastAbs = 0, consumed = false;
       const go = y => {
         gliding = true; consumed = true;
@@ -1318,15 +1335,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       };
       const onWheel = e => {
         if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // pinch-zoom / sideways scroll
-        const y = scrollY, vh = innerHeight, rests = holds.map(rest), first = rests[0], last = rests[rests.length - 1];
+        const y = scrollY, vh = innerHeight, all = stops(), rests = all.map(rest), first = rests[0], last = rests[rests.length - 1];
         const down = e.deltaY > 0, now = performance.now(), abs = Math.abs(e.deltaY);
         const newGesture = now - lastT > 250 || (abs > lastAbs * 1.5 && abs > 12);
+        const decaying = abs < lastAbs || (abs <= lastAbs && abs < 10); // trackpad momentum dying away
         lastT = now; lastAbs = abs;
         if (newGesture && !gliding) consumed = false; // anything arriving mid-glide belongs to the gesture that started it
-        const near = y >= holds[0].start - vh && y <= holds[holds.length - 1].end + vh;
+        const near = y >= first - vh && y <= holds[holds.length - 1].end + vh;
         // the gesture that just moved a step: swallow the rest of it (even at step 3 / step 1)
-        if (near && (gliding || (consumed && now - glideEnd < 600))) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-        const inZone = down ? (y >= holds[0].start - vh * .85 && y < last - 2) : (y > first + 2 && y <= holds[holds.length - 1].end + vh * .85);
+        if (near && (gliding || (consumed && (now - glideEnd < 600 || decaying)))) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+        const inZone = down ? (y >= first - vh * .85 && y < last - 2) : (y > first + 2 && y <= holds[holds.length - 1].end + vh * .85);
         if (!inZone) return;
         e.preventDefault(); e.stopImmediatePropagation();
         if (abs < 3) return;
@@ -1338,11 +1356,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       let timer, dir = 1, last = scrollY;
       const settle = () => {
         if (gliding) return;
-        const y = scrollY, vh = innerHeight;
-        if (holds.some(h => y >= h.start - 2 && y <= h.end + 2)) return;
+        const y = scrollY, vh = innerHeight, all = stops();
+        if (all.some(h => y >= h.start - 2 && y <= h.end + 2)) return;
         const target = dir > 0
-          ? holds.find(h => h.start > y && h.start - y < vh * .85)
-          : [...holds].reverse().find(h => h.end < y && y - h.end < vh * .85);
+          ? all.find(h => h.start > y && h.start - y < vh * .85)
+          : [...all].reverse().find(h => h.end < y && y - h.end < vh * .85);
         if (target) go(rest(target));
       };
       const onScroll = () => {
@@ -1351,7 +1369,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         last = y; clearTimeout(timer); timer = setTimeout(settle, 160);
       };
       lenis.on('scroll', onScroll);
-      return () => { removeEventListener('wheel', onWheel, { capture: true }); lenis.off('scroll', onScroll); clearTimeout(timer); };
+      return () => {
+        removeEventListener('wheel', onWheel, { capture: true }); lenis.off('scroll', onScroll); clearTimeout(timer);
+        ScrollTrigger.removeEventListener('refreshInit', spaceIntro); gsIntro.style.marginBottom = '';
+      };
     });
     mm.add('(max-width: 991px)', () => {
       $$('.gs-item__content').forEach(card => gsap.from(card.children, { y: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: card, start: 'top 85%' } }));
