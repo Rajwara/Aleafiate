@@ -1308,23 +1308,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // step at a time (each step lands in the middle of the screen); leftover trackpad momentum is ignored.
       // After step 3 (or above step 1) scrolling carries on normally.
       const rest = h => Math.round((h.start + h.end) / 2);
-      let gliding = false, quietUntil = 0;
+      // A "gesture" ends when the wheel pauses (>250ms) or speeds up again (a new swipe); trackpad momentum only
+      // ever slows down. Leftover input from the gesture that moved a step is ignored, but never for more than
+      // 0.6s after the move, so scrolling without pausing keeps stepping through instead of freezing.
+      let gliding = false, glideEnd = 0, lastT = 0, lastAbs = 0, consumed = false;
       const go = y => {
-        gliding = true;
-        lenis.scrollTo(y, { duration: 1.1, lock: true, force: true, onComplete: () => { gliding = false; quietUntil = performance.now() + 260; } });
+        gliding = true; consumed = true;
+        lenis.scrollTo(y, { duration: 1, lock: true, force: true, onComplete: () => { gliding = false; glideEnd = performance.now(); } });
       };
       const onWheel = e => {
         if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return; // pinch-zoom / sideways scroll
         const y = scrollY, vh = innerHeight, rests = holds.map(rest), first = rests[0], last = rests[rests.length - 1];
-        const down = e.deltaY > 0, now = performance.now();
-        // still in the gesture that just moved a step (trackpad momentum): swallow it, even at step 3 / step 1
-        if ((gliding || now < quietUntil) && y >= holds[0].start - vh && y <= holds[holds.length - 1].end + vh) {
-          e.preventDefault(); e.stopImmediatePropagation(); if (!gliding) quietUntil = now + 260; return;
-        }
+        const down = e.deltaY > 0, now = performance.now(), abs = Math.abs(e.deltaY);
+        const newGesture = now - lastT > 250 || (abs > lastAbs * 1.5 && abs > 12);
+        lastT = now; lastAbs = abs;
+        if (newGesture && !gliding) consumed = false; // anything arriving mid-glide belongs to the gesture that started it
+        const near = y >= holds[0].start - vh && y <= holds[holds.length - 1].end + vh;
+        // the gesture that just moved a step: swallow the rest of it (even at step 3 / step 1)
+        if (near && (gliding || (consumed && now - glideEnd < 600))) { e.preventDefault(); e.stopImmediatePropagation(); return; }
         const inZone = down ? (y >= holds[0].start - vh * .85 && y < last - 2) : (y > first + 2 && y <= holds[holds.length - 1].end + vh * .85);
         if (!inZone) return;
         e.preventDefault(); e.stopImmediatePropagation();
-        if (Math.abs(e.deltaY) < 3) return;
+        if (abs < 3) return;
         const target = down ? rests.find(r => r > y + 2) : [...rests].reverse().find(r => r < y - 2);
         if (target !== undefined) go(target);
       };
