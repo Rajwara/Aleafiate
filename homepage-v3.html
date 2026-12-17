@@ -531,6 +531,7 @@ main{overflow-x:clip} /* slide-in reveals must never cause sideways scrolling */
 .ps-card-wrap{max-width:20rem}
 .ps-card__content{padding:4px 4px 18px}
 @media (max-width:1599px){.ps-card-wrap{max-width:18.5rem}}
+@media (min-width:1800px){.ps-card-wrap{max-width:clamp(20rem,21vw,34rem)}} /* big monitors: cards grow with the screen (scaled to fit the height by the main script) */
 @media (max-width:991px){.ps-deco__stage{position:absolute;inset:0;height:auto}}
 @media (prefers-reduced-motion:reduce){.pb{animation:none}}
 
@@ -1323,10 +1324,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const psFlex = $('.ps__flex');
     if (psFlex) {
       const fit = () => {
-        if (innerWidth < 992) { psFlex.style.transform = ''; return; }
+        if (innerWidth < 992) { psFlex.style.transform = ''; $('[data-ps-sticky]').style.top = ''; return; }
         psFlex.style.transform = '';
-        const room = innerHeight - 130, h = psFlex.offsetHeight;
-        psFlex.style.transform = h > room ? `scale(${(room / h).toFixed(3)})` : '';
+        const room = innerHeight - 130, h = psFlex.offsetHeight, k = h > room ? room / h : 1;
+        psFlex.style.transform = k < 1 ? `scale(${k.toFixed(3)})` : '';
+        // centre the pinned cards in the screen (big monitors), never higher than just under the nav
+        const sticky = $('[data-ps-sticky]'), seen = sticky.offsetHeight - h * (1 - k);
+        sticky.style.top = Math.max(110, Math.round((innerHeight - seen) / 2)) + 'px';
       };
       fit(); addEventListener('resize', fit);
     }
@@ -1337,10 +1341,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       ScrollTrigger.create({ trigger: psSticky, start: 'top 85%', once: true, onEnter: () => psSticky.classList.add('is-in') });
       mm.add('(min-width: 992px)', () => {
         const [c1, c2, c3] = ['.ps-card.is-1', '.ps-card.is-2', '.ps-card.is-3'];
-        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.ps__wrapper', start: 'top bottom', end: 'bottom top', scrub: .9 } })
-          .fromTo(c1, { xPercent: 100, rotation: 0 }, { xPercent: 0, rotation: -5, duration: 47 }, 28)
-          .fromTo(c2, { yPercent: 0 }, { yPercent: -4, duration: 47 }, 28)
-          .fromTo(c3, { xPercent: -100, rotation: 0 }, { xPercent: 0, rotation: 5, duration: 47 }, 28)
+        // runs only while the cards are pinned: they fan out over the first half, then all three
+        // stay together on screen for the second half before the next section scrolls in
+        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.ps__wrapper', start: () => `top ${parseFloat(psSticky.style.top) || 110}px`,
+          end: () => `bottom ${(parseFloat(psSticky.style.top) || 110) + psSticky.offsetHeight}px`, scrub: .9, invalidateOnRefresh: true } })
+          .fromTo(c1, { xPercent: 100, rotation: 0 }, { xPercent: 0, rotation: -5, duration: 52 }, 0)
+          .fromTo(c2, { yPercent: 0 }, { yPercent: -4, duration: 52 }, 0)
+          .fromTo(c3, { xPercent: -100, rotation: 0 }, { xPercent: 0, rotation: 5, duration: 52 }, 0)
           .set({}, {}, 100);
         return () => gsap.set([c1, c2, c3], { clearProps: 'transform' });
       });
