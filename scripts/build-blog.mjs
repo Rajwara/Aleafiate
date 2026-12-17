@@ -181,7 +181,11 @@ const media = (it, cls, extra = '') => it.img ? `<img src="${it.img}" alt="" ${e
 if (items.length) {
   const file = 'blog.html';
   let html = await readFile(join(ROOT, file), 'utf8');
-  const feat = items.find(i => i.sticky) || items[0];
+  // The featured article only changes when the team picks a new one: the post ticked "Stick to the top of
+  // the blog" in WordPress. Without one, the article already featured on blog.html stays featured
+  // (new posts go into the list below it); only if that post no longer exists does the newest take its place.
+  const current = (html.match(/<!-- cms:featured -->[\s\S]*?class="bl-feat__media" href="([^"]+)"/) || [])[1];
+  const feat = items.find(i => i.sticky) || items.find(i => i.href === current) || items[0];
   const featHTML = `    <article class="bl-feat" data-up>
       <a class="bl-feat__media" href="${feat.href}" tabindex="-1" aria-hidden="true">${media(feat, '', 'fetchpriority="high"')}<span class="bl-tag bl-tag--dot">Featured article</span></a>
       <div class="bl-feat__body">

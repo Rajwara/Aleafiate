@@ -28,7 +28,7 @@ WordPress (writing)  --publish-->  Vercel deploy hook  -->  node scripts/build-b
 | Featured image (with alt text) | Cover picture and card picture |
 | Heading, Paragraph, List, Image, Table blocks | Styled like the current posts |
 | Quote block | Green highlighted box |
-| "Stick to the top of the blog" | Shown as the Featured article (otherwise the newest post is) |
+| "Stick to the top of the blog" | Shown as the Featured article. Tick it on one post to change the featured article; new posts never replace it on their own, they appear in the list below |
 | URL slug | Page address: `/blog-<slug>` |
 
 Read time is worked out from the word count. The "general information, not medical advice" note is added
