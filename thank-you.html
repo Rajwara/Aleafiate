@@ -650,6 +650,8 @@ main{overflow-x:clip} /* slide-in reveals must never cause sideways scrolling */
 </style>
 <link rel="stylesheet" href="css/live-style.css"> <!-- live-page fonts and buttons -->
 <link rel="stylesheet" href="css/brand.css">
+<style>/* footer on tablets: contact details one per line so the email never runs into the links */
+@media (min-width:701px) and (max-width:1100px){.footer.footer--v2 .fv2__contact:not(#_){grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
