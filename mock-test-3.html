@@ -751,6 +751,11 @@ body{background:#f3f7f6}
 </style>
 <style>/* footer on tablets: contact details one per line so the email never runs into the links */
 @media (min-width:701px) and (max-width:1100px){.footer.footer--v2 .fv2__contact:not(#_){grid-template-columns:minmax(0,1fr)}}</style>
+<style>/* booking form: "Request appointment" fills the form's width, label centred, arrow on the right */
+:is(.bk,.bk-inline) .bk__form .abtn{display:flex;width:100%;gap:14px;padding-left:60px;justify-content:space-between}
+:is(.bk,.bk-inline) .bk__form .abtn .abtn__t{flex:1;text-align:center}
+:is(.bk,.bk-inline) .bk__form .abtn.is-sending{opacity:.6;cursor:progress;pointer-events:none}
+@media (max-width:400px){:is(.bk,.bk-inline) .bk__form .abtn{padding-left:52px;gap:6px}}</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
