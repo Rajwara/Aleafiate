@@ -14,6 +14,9 @@ that page's URL:
 | https://aleafiate.vercel.app/privacy-policy | `privacy-policy.html` |
 | https://aleafiate.vercel.app/terms-and-conditions | `terms-and-conditions.html` |
 
+- 2026-12-17: the user said the campaigns are paused and asked for these pages (and 404.html) to link into
+  the whole site: nav, CTAs and footer now point to the real pages (how-it-works, pricing, about, faq,
+  contact, practitioners, blog) instead of homepage sections. Keep asking before any other change to them.
 - Make homepage edits on the copies instead: `homepage-v3.html` (exact copy of index.html),
   `homepage.html` or `homepage-v2.html`.
 - The campaign pages share these files with the rest of the site, so changing them changes
