@@ -3,5 +3,4 @@
 .nav__contact svg{width:18px;height:18px}
 .nav__contact:hover,.nav__contact.is-current{background:var(--navy,#111145);border-color:var(--navy,#111145);color:#fff}
 .nav__contact:focus-visible{outline:2px solid var(--teal,#2a9d8f);outline-offset:3px}
-.nav__right .nav__contact + .nav__burger{margin-left:-6px}
 @media (max-width:380px){.nav__contact{width:40px;height:40px}}
