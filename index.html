@@ -596,6 +596,11 @@ main{overflow-x:clip} /* slide-in reveals must never cause sideways scrolling */
 .hero__tags li svg{width:10px;height:10px}
 .hero__tags li.is-active{background:var(--navy);border-color:var(--navy);color:#fff;transform:scale(1.04)}
 .hero__tags li.is-active span{border-color:rgba(255,255,255,.4)}
+.hero__tags li a{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.hero__tags li a::after{content:"";position:absolute;inset:0;border-radius:999px}
+.hero__tags .hero__tag-link{position:relative;cursor:pointer}
+.hero__tags .hero__tag-link:hover{border-color:var(--navy)}
+.hero__tags li a:focus-visible{outline:none}.hero__tags .hero__tag-link:focus-within{outline:2px solid var(--teal);outline-offset:3px}
 @media (max-width:1100px){.hero__card--tags{display:none}}
 @media (max-width:991px){
   .nav{inset:12px 12px auto;padding:8px 8px 8px 18px}
@@ -739,7 +744,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li class="is-active">Telehealth <span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 2v8M2 6h8"/></svg></span></li>
             <li><span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 2v8M2 6h8"/></svg></span> In clinic</li>
             <li>AHPRA-registered <span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 2v8M2 6h8"/></svg></span></li>
-            <li><span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 2v8M2 6h8"/></svg></span> Personalised care</li>
+            <li class="hero__tag-link"><a href="about-v2.html#personalised-care"><span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 2v8M2 6h8"/></svg></span> Personalised care</a></li>
           </ul>
         </div>
       </div>
