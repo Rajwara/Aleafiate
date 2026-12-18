@@ -17,6 +17,8 @@ that page's URL:
 - 2026-12-17: the user said the campaigns are paused and asked for these pages (and 404.html) to link into
   the whole site: nav, CTAs and footer now point to the real pages (how-it-works, pricing, about, faq,
   contact, practitioners, blog) instead of homepage sections. Keep asking before any other change to them.
+- 2026-12-18: the user approved a new main nav on every page, campaign pages included: the Contact link and
+  phone number are gone from the desktop menu, and a round contact icon (`css/nav-contact.css`) sits next to Book now.
 - Make homepage edits on the copies instead: `homepage-v3.html` (exact copy of index.html),
   `homepage.html` or `homepage-v2.html`.
 - The campaign pages share these files with the rest of the site, so changing them changes

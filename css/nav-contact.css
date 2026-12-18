@@ -1,0 +1,7 @@
+/* Main nav: round "Contact us" icon button next to Book now (replaces the Contact link and phone number) */
+.nav__contact{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(19,19,46,.3);color:var(--ink,#13132e);transition:background .4s,color .4s,border-color .4s}
+.nav__contact svg{width:18px;height:18px}
+.nav__contact:hover,.nav__contact.is-current{background:var(--navy,#111145);border-color:var(--navy,#111145);color:#fff}
+.nav__contact:focus-visible{outline:2px solid var(--teal,#2a9d8f);outline-offset:3px}
+.nav__right .nav__contact + .nav__burger{margin-left:-6px}
+@media (max-width:380px){.nav__contact{width:40px;height:40px}}
