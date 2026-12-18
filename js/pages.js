@@ -1,5 +1,5 @@
 /* =========================================================
-   Inner pages v2 (about-v2, pricing, how-it-works): animations
+   Inner pages v2 (about, pricing, how-it-works): animations
    - [data-a] reveal on scroll (up / left / right / scale), staggered with --i
    - .split headings: words rise in one after another
    - [data-num] numbers count up when they come into view
