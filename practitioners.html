@@ -167,6 +167,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (max-width:520px){.prh__chip--a:not(#_){right:0}}
 </style>
 <style>
+/* hero on desktop: the photo runs from the top of "Our clinical team" to the bottom of the banner on every
+   screen size (as on smaller laptops), instead of staying 460px wide and sinking lower on big monitors */
+@media (min-width:901px){
+  .prh__visual:not(#_){display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:end;padding-top:clamp(140px,16vh,170px)}
+  .prh__fig:not(#_){height:100%;width:auto;max-width:92%;aspect-ratio:413/490}
+  .prh__fig:not(#_) .prh__photo{width:100%;height:100%;aspect-ratio:auto}
+}
 </style>
 <style>/* footer on tablets: contact details one per line so the email never runs into the links */
 @media (min-width:701px) and (max-width:1100px){.footer.footer--v2 .fv2__contact:not(#_){grid-template-columns:minmax(0,1fr)}}</style>
