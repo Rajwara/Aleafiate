@@ -1564,7 +1564,10 @@ main .pcta h2:not(#_):not(#__):not(#___):not(#____) em{color:var(--mint)}
 #mission .rf__note span{font-size:13.5px}
 #personalised-care{scroll-margin-top:96px}
 /* the photo runs the full height of the text column (two-column layout) */
-@media (min-width:861px){#mission .rf__grid{align-items:stretch}#mission .rf__visual{min-height:0}}</style>
+@media (min-width:861px){#mission .rf__grid{align-items:stretch}#mission .rf__visual{min-height:0}}
+/* spacing cleanup: one gap between stacked sections, and Our mission uses the same side edges as the sections below */
+main > .pg-sec + .pg-sec{padding-top:0}
+@media (min-width:861px){#mission .rf__grid:not(#_){width:100%;max-width:1440px;padding-inline:var(--gutter)}}</style>
 </head>
 <body class="draft-home">
 <!-- Google Tag Manager (noscript) -->
