@@ -1059,7 +1059,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/SplitText.min.js"></script>
-<script src="js/vendor/Draggable.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 
 <script>
@@ -1129,7 +1128,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   window.openFaq = item => { hqItems.forEach(o => o !== item && o.classList.contains('is-open') && setHq(o, false)); if (!item.classList.contains('is-open')) setHq(item, true); };
 
   if (!window.gsap) return;
-  gsap.registerPlugin(ScrollTrigger, SplitText, Draggable);
+  gsap.registerPlugin(ScrollTrigger, SplitText);
 
   /* ---------- Button letter-roll + cursor-follow fill ---------- */
   $$('[data-roll]').forEach(btn => {

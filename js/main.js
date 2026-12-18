@@ -49,7 +49,7 @@
   tCards.forEach(c => { c.addEventListener('mouseenter', () => activate(c)); c.addEventListener('click', () => activate(c)); });
 
   if (!window.gsap) return;
-  gsap.registerPlugin(ScrollTrigger, SplitText, Draggable);
+  gsap.registerPlugin(...[window.ScrollTrigger, window.SplitText, window.Draggable].filter(Boolean)); // pages load only the plugins they use
 
   /* =========================================================
      LETTER ROLL (buttons + card titles)
@@ -514,7 +514,7 @@
 
     /* ---------- HOME: team draggable ---------- */
     const vp = $('[data-team-viewport]'), tTrack = $('[data-team-track]');
-    if (vp) {
+    if (vp && window.Draggable) {
       const minX = () => Math.min(0, vp.clientWidth - tTrack.scrollWidth);
       const drag = Draggable.create(tTrack, { type: 'x', bounds: { minX: minX(), maxX: 0 }, edgeResistance: .85, onPress() { this.applyBounds({ minX: minX(), maxX: 0 }); } })[0];
       const go = dir => {
