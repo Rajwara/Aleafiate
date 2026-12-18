@@ -73,13 +73,11 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{font-family:var(--heading);font-weight:500;margin:0;line-height:1.1;letter-spacing:-.025em}
 p{margin:0}
 .container{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gutter)}
-.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* =========================================================
    IMAGE PLACEHOLDERS
-   Replace:  <img src="" ...>  →  <img src="images/your-file.jpg" ...>
+   Replace:  <img src="" ... loading="lazy" decoding="async">  →  <img src="images/your-file.jpg" ... loading="lazy" decoding="async">
    The label + gradient disappear automatically once an image loads.
    ========================================================= */
 .media{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--stone),var(--sand) 55%,#B9DED7)}
@@ -92,8 +90,6 @@ p{margin:0}
    BUTTONS — letter-roll hover
    ========================================================= */
 .btn{--bg:var(--moss);--fg:var(--bone);--line:var(--moss);position:relative;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:500 15px/1 var(--body);overflow:hidden;isolation:isolate;cursor:pointer;transition:color .5s var(--ease),border-color .5s var(--ease)}
-.btn--ghost{--bg:transparent;--fg:var(--ink);--line:rgba(19,19,46,.35)}
-.btn--light{--bg:var(--bone);--fg:var(--ink);--line:var(--bone)}
 .btn__fill{position:absolute;left:var(--x,50%);top:var(--y,50%);width:0;height:0;border-radius:50%;background:var(--clay);transform:translate(-50%,-50%);z-index:-1;transition:width .6s var(--ease),height .6s var(--ease)}
 .btn:hover .btn__fill{width:260%;height:600%}
 .btn:hover{--line:var(--clay);color:var(--white)}
@@ -101,8 +97,6 @@ p{margin:0}
 .btn__text{display:block;white-space:nowrap}
 .btn__text--clone{position:absolute;inset:0}
 .btn__char{display:inline-block;will-change:transform}
-.btn__dot{width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform .5s var(--ease)}
-.btn:hover .btn__dot{transform:scale(1.8)}
 .btn__arrow{width:14px;height:14px;transition:transform .5s var(--ease)}
 .btn:hover .btn__arrow{transform:rotate(45deg)}
 
@@ -116,12 +110,10 @@ p{margin:0}
 .nav.is-solid{background:rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 1px 0 rgba(255,255,255,.5),0 10px 30px -18px rgba(13,13,48,.25)} /* …frosted glass once you scroll */
 .nav.on-dark{color:#fff;background:rgba(17,17,69,.35);box-shadow:0 1px 0 rgba(255,255,255,.12)} /* over navy sections: white text on dark glass */
 .nav.on-dark .logo img{filter:brightness(0) invert(1)}
-.nav.on-dark .btn--ghost{--fg:#fff;--line:rgba(255,255,255,.45)}
 .nav.on-dark .nav__burger{border-color:rgba(255,255,255,.45)}
 .nav.on-dark .nav__burger span{background:#fff}
 .menu-open .nav{background:transparent;box-shadow:none}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--heading);font-size:22px;letter-spacing:-.01em}
-.logo__mark{width:28px;height:28px}
 .nav__links{display:flex;gap:30px;font-size:14px}
 .nav__links a{position:relative}
 .nav__links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
@@ -146,14 +138,10 @@ p{margin:0}
    1. HERO — split screen that expands on scroll
    ========================================================= */
 /* glass booking bar */
-@keyframes scrollLine{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 
 /* =========================================================
    2. INTRO STATEMENT — word-by-word scrub
    ========================================================= */
-.intro__orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
-.intro__orb--a{width:420px;height:420px;background:#CFEFE9;left:-120px;top:10%}
-.intro__orb--b{width:520px;height:520px;background:#DCDDF2;right:-160px;bottom:-10%}
 
 /* =========================================================
    3. VALUES — sticky split
@@ -163,9 +151,6 @@ p{margin:0}
    4. TREATMENTS — expanding cards
    ========================================================= */
 .section{padding:clamp(90px,12vw,160px) 0}
-.section__head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
-.section__head h2{font-size:clamp(40px,5vw,80px);margin-top:16px}
-.section__head p{max-width:380px;color:var(--muted)}
 
 /* =========================================================
    5. OUTCOMES — clip-reveal grid
@@ -174,10 +159,6 @@ p{margin:0}
 /* =========================================================
    6. SPACE — pinned horizontal gallery
    ========================================================= */
-
-.round-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(19,19,46,.3);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .4s,color .4s,border-color .4s}
-.round-btn:hover{background:var(--moss);color:var(--bone);border-color:var(--moss)}
-.round-btn svg{width:16px;height:16px}
 
 /* =========================================================
    8. VOICES — vertical marquees
@@ -245,48 +226,26 @@ p{margin:0}
 .cta__card--form .bk-inline .captcha{margin:0 0 14px}
 @media (max-width:1100px){.cta__inner--form{grid-template-columns:minmax(0,1fr)}.cta__left{gap:28px}.cta__card--form{justify-self:stretch;width:100%}.cta__contact{max-width:none}}
 @media (max-width:600px){.cta__contact{grid-template-columns:minmax(0,1fr)}.cta__card--form .bk__form{grid-template-columns:minmax(0,1fr)}}
-.cta__card--form .eyebrow{color:var(--teal-deep)}
 .cta__card--form [data-booking-inline]{margin-top:4px}
 
 /* =========================================================
    FOOTER
    ========================================================= */
 .footer{background:var(--moss);color:var(--bone);padding:96px 0 32px;overflow:hidden}
-.footer__top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 .footer h4{font-family:var(--body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.6;margin-bottom:18px}
 .footer li{list-style:none;margin-bottom:10px}
 .footer ul{padding:0;margin:0}
 .footer a{opacity:.85;transition:opacity .3s}.footer a:hover{opacity:1}
-.footer__news{display:flex;border-bottom:1px solid rgba(246,249,249,.3);margin-top:20px;max-width:340px}
-.footer__news input{flex:1;background:transparent;border:0;color:var(--bone);font:inherit;padding:12px 0;outline:none}
-.footer__news input::placeholder{color:rgba(246,249,249,.5)}
-.footer__news button{background:none;border:0;color:var(--bone);cursor:pointer}
-.footer__word{font-family:var(--heading);font-weight:500;font-size:clamp(90px,22vw,340px);line-height:.85;letter-spacing:-.04em;margin-top:80px;white-space:nowrap}
-.footer__bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;font-size:13px;opacity:.6}
 
 /* =========================================================
    BRAND — logo + footer
    ========================================================= */
 .logo img{display:block;height:58px;width:auto}
 .menu-open .logo img{filter:brightness(0) invert(1)}
-.footer__logo{display:inline-block;opacity:1}
-.footer__logo img{display:block;height:72px;width:auto}
-.footer__brand p{margin-top:22px;opacity:.75;max-width:340px}
-.socials{display:flex;gap:10px;margin-top:24px}
-.footer .socials a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(246,249,249,.1);opacity:1;transition:background .4s,color .4s,transform .5s var(--ease)}
-.footer .socials a:hover{background:var(--mint);color:var(--navy);transform:translateY(-3px)}
-.socials svg{width:17px;height:17px}
-.footer__word{font-size:clamp(64px,15vw,240px)}
-.footer__disclaimer{margin-top:48px;padding-top:32px;border-top:1px solid rgba(246,249,249,.15);font-size:13px;line-height:1.7;opacity:.65;max-width:1100px}
-.footer__legal{display:flex;gap:20px;flex-wrap:wrap}
 @media (max-width:991px){.logo img{height:46px}}
-
-
 /* =========================================================
    FOOTER (Home v2) — light mint, contact list, newsletter card
    ========================================================= */
-
-
 /* =========================================================
    GET STARTED (Home v2) — navy, marquee heading, cards swing in
    ========================================================= */
@@ -295,8 +254,6 @@ p{margin:0}
 .gs__marquee span{flex:none;font-family:var(--heading);font-weight:600;font-size:clamp(56px,10vw,164px);line-height:1.1;letter-spacing:-.04em;white-space:nowrap;color:rgba(138,220,206,.09);animation:gsMarquee 26s linear infinite}
 @keyframes gsMarquee{to{transform:translateX(calc(-100% - 40px))}}
 .gs__intro{position:relative;max-width:620px;margin-bottom:clamp(56px,7vw,96px)}
-.gs__intro .eyebrow{color:rgba(246,249,249,.7)}
-.gs__intro .eyebrow::before{background:var(--mint)}
 .gs__intro h2{font-size:clamp(36px,4.4vw,68px);margin:16px 0 20px;color:#fff}
 .gs__intro h2 em{font-style:normal;color:var(--mint)}
 .gs__intro p{font-size:clamp(16px,1.2vw,18px);color:rgba(246,249,249,.72);max-width:520px}
@@ -310,19 +267,6 @@ p{margin:0}
 .gs-item__image.media::after{color:rgba(246,249,249,.6)}
 .gs-item__title h3{font-size:clamp(30px,3.3vw,52px);line-height:1.15;font-weight:500;color:#fff}
 /* pill button: text rolls up, dark fill grows from the arrow */
-.gs-btn{position:relative;display:inline-block;overflow:hidden;padding:4px 4px 4px 22px;border-radius:999px;background:#fff;color:var(--navy);box-shadow:0 2px 40px rgba(0,0,0,.12)}
-.gs-btn__box{position:relative;z-index:1;display:flex;align-items:center;gap:12px}
-.gs-btn__text{display:block;overflow:hidden;height:26px}
-.gs-btn__flex{display:flex;flex-direction:column;transition:transform .45s var(--ease)}
-.gs-btn__flex span{display:block;height:26px;line-height:26px;font-weight:500;font-size:15px;white-space:nowrap}
-.gs-btn__flex span+span{color:#fff}
-.gs-btn__arrow{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--teal-deep);color:#fff;transition:background .4s,color .4s}
-.gs-btn__arrow svg{width:24px;height:24px}
-.gs-btn__bg{position:absolute;right:16px;bottom:14px;width:20px;height:20px;border-radius:50%;background:var(--teal-deep);transform:scale(0);transition:transform .5s var(--ease)}
-.gs-btn:hover .gs-btn__bg{transform:scale(22)}
-.gs-btn:hover .gs-btn__flex{transform:translateY(-26px);transition-delay:.08s}
-.gs-btn:hover .gs-btn__arrow{background:#fff;color:var(--teal-deep);transition-delay:.08s}
-.gs-btn:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 @media (max-width:991px){
   .gs-item__content{display:flex;flex-direction:column;align-items:stretch;gap:20px}
   .gs-item__image{order:-2}
@@ -330,24 +274,14 @@ p{margin:0}
   .gs-item__title h3{font-size:clamp(28px,6vw,40px)}
 }
 @media (prefers-reduced-motion:reduce){.gs__marquee span{animation:none}}
-
-
 /* =========================================================
    PRICING STEPS (Home v2) — three cards stacked, fan out on scroll
    ========================================================= */
 .ps{padding:clamp(90px,10vw,140px) 0 clamp(60px,7vw,100px);background:var(--bone);overflow:clip}
 .ps__head{max-width:640px;margin:0 auto clamp(40px,5vw,60px);text-align:center}
-.ps__pill{display:inline-block;padding:8px 16px;border:1px solid var(--navy);border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
 .ps__head h2{font-size:clamp(38px,4.8vw,72px);font-weight:600;letter-spacing:-.035em;margin:22px 0 18px}
 .ps__head h2 em{font-style:normal;color:var(--teal-deep)}
 .ps__head p{color:var(--muted);font-size:clamp(15px,1.15vw,17px)}
-.ps__btn{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;margin-top:28px;padding:16px 30px;border-radius:999px;background:var(--navy)}
-.ps__btn-text{position:relative;z-index:1;font-weight:600;font-size:15px;line-height:1;color:#fff;transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.ps__btn-text--abs{position:absolute;transform:translateY(300%)}
-.ps__btn-bg{position:absolute;z-index:0;width:14rem;min-width:120%;height:8rem;border-radius:50%;background:var(--teal-deep);transform:translateY(100%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.ps__btn:hover .ps__btn-bg{transform:translateY(0)}
-.ps__btn:hover .ps__btn-text{transform:translateY(-300%)}
-.ps__btn:hover .ps__btn-text--abs{transform:translateY(0)}
 .ps__wrapper{position:relative;height:260vh}
 .ps__sticky{position:sticky;top:110px;opacity:0;transform:translateY(100px);transition:opacity 1s cubic-bezier(.165,.84,.44,1),transform 1s cubic-bezier(.165,.84,.44,1)}
 .ps__sticky.is-in{opacity:1;transform:none}
@@ -359,8 +293,6 @@ p{margin:0}
 .ps-card.is-3{z-index:1}
 .ps-card__content{padding:6px 6px 22px}
 .ps-card__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
-.ps-card__num{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--sand);font-family:var(--heading);font-weight:600;font-size:13px;color:var(--navy)}
-.ps-card.is-2 .ps-card__num{background:rgba(255,255,255,.16);color:#fff}
 .ps-card__tag{padding:6px 12px;border-radius:999px;background:rgba(138,220,206,.25);color:var(--teal-deep);font-size:12px;font-weight:500}
 .ps-card__title{font-size:clamp(20px,1.6vw,24px);font-weight:600;letter-spacing:-.02em}
 .ps-card__price{margin-top:12px;font-family:var(--heading);font-weight:600;font-size:clamp(48px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
@@ -372,11 +304,6 @@ p{margin:0}
 .ps-card__list li{display:flex;gap:10px;font-size:14px;line-height:1.45}
 .ps-card__list svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--mint)}
 .ps-card:not(.is-2) .ps-card__list svg{color:var(--teal)}
-.ps-card__btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--mint);color:var(--navy);font:600 14px/1 var(--body);cursor:pointer;transition:background .4s,color .4s}
-.ps-card__btn svg{width:15px;height:15px;transition:transform .5s var(--ease)}
-.ps-card__btn:hover{background:var(--navy);color:#fff}
-.ps-card.is-2 .ps-card__btn:hover{background:#fff;color:var(--navy)}
-.ps-card__btn:hover svg{transform:translateX(4px)}
 .ps-card__img{margin-top:auto;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--sand)}
 .ps-card__img img{width:100%;height:100%;object-fit:cover;display:block}
 .ps__note{max-width:640px;margin:clamp(40px,5vw,64px) auto 0;padding:0 var(--gutter);text-align:center;font-size:13px;color:var(--muted)}
@@ -389,8 +316,6 @@ p{margin:0}
 }
 @media (max-width:640px){.ps__flex{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.ps__sticky{transition:none;opacity:1;transform:none}}
-
-
 /* =========================================================
    FAQ (Home v2) — heading sticks while the questions scroll
    ========================================================= */
@@ -414,16 +339,9 @@ p{margin:0}
 .hq__item.is-open .hq__a{height:auto}
 .hq__a p{padding:0 26px 26px;color:var(--muted);font-size:15px;line-height:1.7;max-width:640px}
 @media (max-width:991px){.hq__grid{grid-template-columns:minmax(0,1fr)}.hq__side{position:static}}
-
-
 /* =========================================================
    WHY ALEAFIATE (Home v2) — photo + card, auto-playing points
    ========================================================= */
-.wa__head{max-width:820px;margin:0 auto clamp(40px,5vw,64px);text-align:center}
-.wa__head h2{font-size:clamp(36px,4.6vw,72px);font-weight:600;letter-spacing:-.035em;margin-top:22px}
-.wa__head h2 em{font-style:normal;color:var(--teal-deep)}
-.wa__feature{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
-.wa__stage{position:relative;aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:var(--sand)}
 .wa__slide{position:absolute;inset:0;visibility:hidden}
 .wa__slide.is-active{visibility:visible}
 .wa__slide img{width:100%;height:100%;object-fit:cover;display:block}
@@ -432,35 +350,6 @@ p{margin:0}
 .wa__slide[data-label]::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font:500 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(19,19,46,.45);pointer-events:none}
 .wa__slide.has-img::after{display:none}
 .wa__slide img[src=""]{opacity:0}
-.wa__counter{position:absolute;left:20px;bottom:18px;z-index:3;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:var(--muted)}
-.wa__counter b{color:var(--ink);font-weight:600}
-.wa__card{position:relative;z-index:2;margin-left:-72px;padding:clamp(26px,2.8vw,40px);border-radius:24px;background:#dcefeb;box-shadow:0 40px 80px -50px rgba(13,13,48,.45)}
-.wa__card h3{font-size:clamp(20px,1.6vw,24px);font-weight:600}
-.wa__lead{margin-top:6px;font-family:var(--heading);font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--ink)}
-.wa__card p:not(.wa__lead){margin-top:18px;font-size:15px;line-height:1.75;color:var(--muted)}
-.wa__link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:600;font-size:14px;color:var(--navy);border-bottom:1px solid currentColor;padding-bottom:2px}
-.wa__link svg{width:14px;height:14px;transition:transform .5s var(--ease)}
-.wa__link:hover svg{transform:translateX(4px)}
-.wa__points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);margin-top:clamp(48px,6vw,80px)}
-.wa__point{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
-.wa__num,.wa__text{opacity:.5;transition:opacity .5s,transform .7s var(--ease)} /* dim/lift on children: GSAP animates the button itself */
-.wa__point:hover .wa__num,.wa__point:hover .wa__text,.wa__point.is-active .wa__num,.wa__point.is-active .wa__text{opacity:1}
-.wa__point.is-active .wa__num,.wa__point.is-active .wa__text{transform:translateY(-6px)}
-.wa__point:focus-visible{outline:2px solid var(--teal);outline-offset:8px;border-radius:6px}
-.wa__num{font-size:14px;color:var(--teal-deep);letter-spacing:.06em}
-.wa__text{font-size:15px;line-height:1.7;color:var(--ink);flex:1}
-.wa__title{display:block;margin-bottom:6px;font-family:var(--heading);font-size:17px;font-weight:600;line-height:1.35;color:var(--navy)}
-.wa__bar{position:relative;display:block;width:100%;height:3px;margin-top:auto;border-radius:3px;background:rgba(19,19,46,.1);overflow:hidden}
-.wa__bar i{position:absolute;inset:0;background:var(--mint);transform:scaleX(0);transform-origin:left}
-@media (max-width:991px){
-  .wa__feature{grid-template-columns:minmax(0,1fr)}
-  .wa__card{margin:-60px 16px 0}
-  .wa__counter{bottom:auto;top:16px;left:16px}
-  .wa__points{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:600px){.wa__points{grid-template-columns:minmax(0,1fr)}.wa__stage{aspect-ratio:4/3}}
-
-
 /* =========================================================
    WHAT DO YOU NEED HELP WITH (Home v2) — 3D flip cards
    ========================================================= */
@@ -534,8 +423,6 @@ main{overflow-x:clip} /* slide-in reveals must never cause sideways scrolling */
 @media (min-width:1800px){.ps-card-wrap{max-width:clamp(20rem,21vw,34rem)}} /* big monitors: cards grow with the screen (scaled to fit the height by the main script) */
 @media (max-width:991px){.ps-deco__stage{position:absolute;inset:0;height:auto}}
 @media (prefers-reduced-motion:reduce){.pb{animation:none}}
-
-
 /* =========================================================
    HOME V3 — floating pill menu + full-photo banner
    ========================================================= */
@@ -574,13 +461,6 @@ main{overflow-x:clip} /* slide-in reveals must never cause sideways scrolling */
 .hero--v3 .hero__title{margin:0;color:#fff;font-size:clamp(40px,min(5.6vw,10vh),96px);font-weight:500;letter-spacing:-.04em;line-height:1.02}
 .hero--v3 .hero__sub{margin-top:20px;max-width:520px;color:rgba(255,255,255,.88);font-size:clamp(15px,1.15vw,18px)}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero__btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font:500 15px/1 var(--body);cursor:pointer;transition:background .4s,color .4s,border-color .4s}
-.hero__btn svg{width:15px;height:15px;transition:transform .5s var(--ease)}
-.hero__btn:hover svg{transform:translateX(4px)}
-.hero__btn--solid{border:0;background:#fff;color:var(--navy)}
-.hero__btn--solid:hover{background:var(--mint)}
-.hero__btn--ghost{border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.06);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.hero__btn--ghost:hover{background:#fff;color:var(--navy)}
 .hero__cards{display:flex;gap:14px;flex:none}
 .hero__card{width:220px;padding:20px;border-radius:20px;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .hero__card-label{font-size:13px;color:var(--muted)}
@@ -612,9 +492,7 @@ main{overflow-x:clip} /* slide-in reveals must never cause sideways scrolling */
   .hero__bottom{flex-direction:column;align-items:stretch}
   .hero--v3 .hero__copy{max-width:none}
 }
-@media (max-width:600px){.hero__cards{display:none}.hero__badge{font-size:12px}.hero__btn{height:48px;padding:0 20px}}
-
-
+@media (max-width:600px){.hero__cards{display:none}.hero__badge{font-size:12px}}
 /* pricing cards: fill the width on tablets/phones; on short screens the pinned stack is scaled to fit (main script) */
 .ps__flex{transform-origin:50% 0}
 @media (max-width:991px){.ps-card-wrap{max-width:none!important}.ps__flex{transform:none!important}}
@@ -626,24 +504,21 @@ main{overflow-x:clip} /* slide-in reveals must never cause sideways scrolling */
    RESPONSIVE
    ========================================================= */
 @media (max-width: 1100px){
-  .nav__links,.nav__phone,.nav__right .btn{display:none}
+  .nav__links,.nav__right .btn{display:none}
   .nav__burger{display:block}
 }
 @media (max-width: 1240px){
-  .nav__phone{display:none}
   .nav__links{gap:22px}
 }
 @media (max-width: 991px){
-  .nav__links,.nav__phone{display:none}
+  .nav__links{display:none}
   .nav__burger{display:block}
   .nav__right .btn{display:none}
   .voices__grid{grid-template-columns:1fr}
-  .footer__top{grid-template-columns:1fr 1fr}
 }
 @media (max-width: 600px){
   .marquee{grid-template-columns:1fr;height:520px}
   .marquee__col--down{display:none}
-  .footer__top{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -717,7 +592,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ================= 1. HERO ================= -->
 <section class="hero hero--v3" id="hero">
-  <div class="hero__bg"><img src="images/home-v2/Hero-Image.webp" alt="Aleafiate nurse holding hands with an older patient on a sofa" data-hero-img></div>
+  <div class="hero__bg"><img fetchpriority="high" src="images/home-v2/Hero-Image.webp" alt="Aleafiate nurse holding hands with an older patient on a sofa" data-hero-img></div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="container hero__inner">
     <div class="hero__badge" data-fade>

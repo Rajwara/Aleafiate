@@ -41,26 +41,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .nav{inset:16px max(16px,calc((100% - 1440px) / 2 + 24px)) auto;padding:10px 10px 10px 26px;border-radius:999px;background:#fff;box-shadow:0 10px 40px -18px rgba(13,13,48,.35);transition:transform .6s var(--ease),background .5s,backdrop-filter .5s,box-shadow .5s,color .4s}
 .nav.is-hidden{transform:translateY(calc(-100% - 24px))}
 .nav.is-solid{background:rgba(255,255,255,.3);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 10px 40px -18px rgba(13,13,48,.35)}
-.nav.on-dark{background:rgba(17,17,69,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.nav.on-dark:not(.is-solid){background:#fff;color:var(--ink);box-shadow:0 10px 40px -18px rgba(13,13,48,.35)} /* top of page: plain white bar */
-.nav.on-dark:not(.is-solid) .logo img{filter:none}
-.nav.on-dark:not(.is-solid) .nav__cta{background:var(--navy);color:#fff}
-.nav.on-dark:not(.is-solid) .nav__burger{border-color:rgba(19,19,46,.3)}
-.nav.on-dark:not(.is-solid) .nav__burger span{background:var(--ink)}
 .nav .logo img{height:40px}
 .nav__right{gap:16px}
-.nav__cta{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 6px 0 22px;border-radius:999px;background:var(--navy);color:#fff;font-weight:500;font-size:14px;transition:background .4s}
-.nav__cta-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);transition:transform .5s var(--ease),background .4s}
-.nav__cta-arrow svg{width:14px;height:14px}
-.nav__cta:hover{background:var(--teal-deep)}
-.nav__cta:hover .nav__cta-arrow{transform:rotate(-45deg);background:var(--mint);color:var(--navy)}
-.nav.on-dark .nav__cta{background:var(--mint);color:var(--navy)}
 .menu-open .nav{background:transparent;box-shadow:none;backdrop-filter:none}
 .nav{background:#fff}
 .nav__links{gap:30px;font-size:14px}
-@media (max-width:1240px){.nav__phone{display:none}.nav__links{gap:22px}}
+@media (max-width:1240px){.nav__links{gap:22px}}
 @media (max-width:1100px){.nav__links{display:none}.nav__burger{display:block}}
-@media (max-width:991px){.nav{inset:12px 12px auto;padding:8px 8px 8px 18px}.nav .logo img{height:35px}.nav__cta{display:none}}
+@media (max-width:991px){.nav{inset:12px 12px auto;padding:8px 8px 8px 18px}.nav .logo img{height:35px}}
 /* =========================================================
    About page: one button design everywhere (the banner's)
    pill, label rolls up, colour fill rises, arrow circle turns up-right
@@ -81,16 +69,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 /* outline: for light backgrounds */
 .abtn--outline{--bg:transparent;--fg:var(--navy);--line:rgba(17,17,69,.3);--fill:var(--navy);--ffg:#fff;--abg:var(--navy);--afg:#fff;--habg:var(--mint);--hafg:var(--navy)}
 /* light: white on photos / dark sections */
-.abtn--light{--bg:#fff;--fg:var(--navy);--line:#fff;--fill:var(--mint);--ffg:var(--navy);--abg:var(--navy);--afg:#fff;--habg:var(--navy);--hafg:#fff}
 /* glass: see-through outline on dark sections */
-.abtn--glass{--bg:rgba(255,255,255,.06);--fg:#fff;--line:rgba(255,255,255,.55);--fill:#fff;--ffg:var(--navy);--abg:rgba(255,255,255,.16);--afg:#fff;--habg:var(--navy);--hafg:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 /* nav size */
 .abtn--nav{height:48px;padding-left:22px;font-size:14px;gap:12px}
 .abtn--nav .abtn__arrow{width:36px;height:36px}
 @media (max-width:991px){.nav .abtn--nav{display:none}}
-.pvisit__card .abtn{align-self:flex-start;margin-top:22px}
-.sb__cta .abtn{min-width:0}
-@media (max-width:560px){.sb__cta .abtn{width:100%;justify-content:space-between}}
 @media (prefers-reduced-motion:reduce){.abtn__bg,.abtn__l,.abtn__arrow{transition:none}}
 
 </style>
@@ -144,8 +127,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media (max-width:991px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bl-feat{grid-template-columns:1fr}.bl-feat__media{min-height:0;aspect-ratio:16/10}}
 @media (max-width:620px){.bl-grid{grid-template-columns:1fr}.bl-hero__panel{margin:84px 12px 0;padding-top:48px;padding-bottom:52px;border-radius:24px}.bl-tab{height:38px;padding:0 15px}.bl-feat__foot .abtn{width:100%;justify-content:space-between}}
 </style>
-<style>
-</style>
 <style>/* footer on tablets: contact details one per line so the email never runs into the links */
 @media (min-width:701px) and (max-width:1100px){.footer.footer--v2 .fv2__contact:not(#_){grid-template-columns:minmax(0,1fr)}}</style>
 <style>/* booking form: "Request appointment" fills the form's width, label centred, arrow on the right */
@@ -195,7 +176,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2><a href="blog-first-telehealth-consultation.html">What to expect at your first telehealth consultation</a></h2>
         <p>Seeing a practitioner from home is simple once you know how it works. Here’s how to get ready, what happens during the call, and what comes next.</p>
         <div class="bl-feat__foot">
-          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt=""></span><span><b>Aleafiate team</b><small><time datetime="2026-10-20">20 October 2026</time> · 5 min read</small></span></div>
+          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt="" loading="lazy" decoding="async"></span><span><b>Aleafiate team</b><small><time datetime="2026-10-20">20 October 2026</time> · 5 min read</small></span></div>
           <a class="abtn" href="blog-first-telehealth-consultation.html"><span class="abtn__t"><span class="abtn__l">Read article</span><span class="abtn__l abtn__l--2" aria-hidden="true">Read article</span></span><span class="abtn__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="abtn__bg" aria-hidden="true"></span></a>
         </div>
       </div>
@@ -217,7 +198,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="bl-card__body">
           <h3>What to expect at your first telehealth consultation</h3>
           <p>Seeing a practitioner from home is simple once you know how it works. Here’s how to get ready, what happens during the call, and what comes next.</p>
-          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt=""></span><b>Aleafiate team</b><span><time datetime="2026-10-20">20 October 2026</time> · 5 min read</span></div>
+          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt="" loading="lazy" decoding="async"></span><b>Aleafiate team</b><span><time datetime="2026-10-20">20 October 2026</time> · 5 min read</span></div>
         </div>
       </a>
       <a class="bl-card" href="blog-initial-consultation-checklist.html" data-cat="getting-started">
@@ -225,7 +206,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="bl-card__body">
           <h3>Preparing for your initial consultation: a simple checklist</h3>
           <p>A little preparation helps you and your practitioner make the most of your first appointment. Use this checklist in the days before you meet.</p>
-          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt=""></span><b>Aleafiate team</b><span><time datetime="2026-10-13">13 October 2026</time> · 4 min read</span></div>
+          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt="" loading="lazy" decoding="async"></span><b>Aleafiate team</b><span><time datetime="2026-10-13">13 October 2026</time> · 4 min read</span></div>
         </div>
       </a>
       <a class="bl-card" href="blog-why-follow-ups-matter.html" data-cat="ongoing-care">
@@ -233,7 +214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="bl-card__body">
           <h3>Why regular follow-up consultations matter</h3>
           <p>Your first consultation is only the beginning. Regular follow-ups are how your practitioner keeps your care safe, effective and right for you as things change.</p>
-          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt=""></span><b>Aleafiate team</b><span><time datetime="2026-10-06">6 October 2026</time> · 4 min read</span></div>
+          <div class="bl-meta"><span class="bl-av" aria-hidden="true"><img src="favicon.svg" alt="" loading="lazy" decoding="async"></span><b>Aleafiate team</b><span><time datetime="2026-10-06">6 October 2026</time> · 4 min read</span></div>
         </div>
       </a>
       <!-- /cms:grid -->
